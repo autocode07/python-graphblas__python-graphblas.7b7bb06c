@@ -1,0 +1,10 @@
+name: graphblas-dev
+channels:
+    - conda-forge
+dependencies:
+    - python=3.8
+    - graphblas
+    - matplotlib
+    - networkx
+    - pandas
+    - scipy
