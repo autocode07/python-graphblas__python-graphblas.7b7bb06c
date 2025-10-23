@@ -410,7 +410,6 @@ class Updater:
             # Fast path using assignElement
             self.parent._assign_element(resolved_indexes, obj)
         else:
-            mask = self.kwargs.get("mask")
             expr = self.parent._prep_for_assign(
                 resolved_indexes, obj, mask=mask, is_submask=is_submask
             )
