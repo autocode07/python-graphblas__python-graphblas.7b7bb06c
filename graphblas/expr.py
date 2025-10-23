@@ -150,14 +150,14 @@ class IndexerResolver:
 
         Within each tuple, if the index is of type int, the size will be None
         """
-        if len(shape) == 1:
+        if len(shape) == 1:  # len(shape) == 2
+            if type(indices) is not tuple or len(indices) != 2:
+                raise TypeError(f"Index for {type(self.obj).__name__} must be a 2-tuple")
+        else:
             if type(indices) is tuple:
                 raise TypeError(f"Index for {type(self.obj).__name__} cannot be a tuple")
             # Convert to tuple for consistent processing
             indices = (indices,)
-        else:  # len(shape) == 2
-            if type(indices) is not tuple or len(indices) != 2:
-                raise TypeError(f"Index for {type(self.obj).__name__} must be a 2-tuple")
 
         out = []
         for i, idx in enumerate(indices):
