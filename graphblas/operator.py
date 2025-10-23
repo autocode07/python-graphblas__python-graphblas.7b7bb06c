@@ -1965,13 +1965,6 @@ class Monoid(OpBase):
         return (self._deserialize, (self.name, self._binaryop, self._identity))
 
     @property
-    def binaryop(self):
-        if self._binaryop is not None:
-            return self._binaryop
-        # Must be builtin
-        return getattr(binary, self.name)
-
-    @property
     def identities(self):
         return {dtype: val.identity for dtype, val in self._typed_ops.items()}
 
