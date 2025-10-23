@@ -23,12 +23,6 @@ _ALL_INDICES = _AllIndices()
 class AxisIndex:
     __slots__ = "size", "index", "cscalar", "dimsize"
 
-    def __init__(self, size, index, cscalar, dimsize):
-        self.size = size
-        self.index = index
-        self.cscalar = cscalar
-        self.dimsize = dimsize
-
     @property
     def _carg(self):
         return self.index._carg
